@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+    <path d="M0 0L10 5L0 10Z" fill="#5f6b7a"/></marker>
+  <marker id="arrT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M0 0L10 5L0 10Z" fill="#5eead4"/></marker>
+  <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0b1220" flood-opacity="0.18"/></filter>
+</defs>
+<rect x="0.5" y="0.5" width="1199" height="699" rx="18" fill="#ffffff" stroke="#d6dde6"/>
+<text x="36" y="48" font-size="22" fill="#0f172a" font-weight="700" text-anchor="start" opacity="1.0">Level 1 · System context</text>
+<text x="36" y="74" font-size="15" fill="#475569" font-weight="400" text-anchor="start" opacity="1.0">Who drives the bridge and what it drives.</text>
+<circle cx="160" cy="157" r="27" fill="#08427b" filter="url(#sh)"/>
+<rect x="35.0" y="180" width="250" height="132" rx="26" fill="#08427b" filter="url(#sh)"/>
+<text x="160" y="211.825" font-size="17" fill="#ffffff" font-weight="700" text-anchor="middle" opacity="1.0">Operator</text>
+<text x="160" y="229.375" font-size="13" fill="#ffffff" font-weight="400" text-anchor="middle" opacity="0.85">[Person]</text>
+<text x="160" y="254.275" font-size="14" fill="#ffffff" font-weight="400" text-anchor="middle" opacity="0.95">Types commands in the</text>
+<text x="160" y="273.175" font-size="14" fill="#ffffff" font-weight="400" text-anchor="middle" opacity="0.95">console, or writes a script</text>
+<text x="160" y="292.075" font-size="14" fill="#ffffff" font-weight="400" text-anchor="middle" opacity="0.95">that sends them.</text>
+<rect x="35" y="440" width="250" height="170" rx="12" fill="#8a8a8a" stroke="#8a8a8a" stroke-width="1.5" filter="url(#sh)"/>
+<text x="160.0" y="491.5" font-size="17" fill="#ffffff" font-weight="700" text-anchor="middle" opacity="1.0">Your automation script</text>
+<text x="160.0" y="509.05" font-size="13" fill="#ffffff" font-weight="400" text-anchor="middle" opacity="0.85">[Software System: any language</text>
+<text x="160.0" y="526.6" font-size="13" fill="#ffffff" font-weight="400" text-anchor="middle" opacity="0.85">with a serial library]</text>
+<text x="160.0" y="551.5" font-size="14" fill="#ffffff" font-weight="400" text-anchor="middle" opacity="0.95">Test runner, macro pad,</text>
+<text x="160.0" y="570.4" font-size="14" fill="#ffffff" font-weight="400" text-anchor="middle" opacity="0.95">switch access, KVM control.</text>
+<rect x="450" y="270" width="290" height="190" rx="12" fill="#1168bd" stroke="#1168bd" stroke-width="1.5" filter="url(#sh)"/>
+<text x="595.0" y="331.5" font-size="17" fill="#ffffff" font-weight="700" text-anchor="middle" opacity="1.0">USB HID bridge</text>
+<text x="595.0" y="349.05" font-size="13" fill="#ffffff" font-weight="400" text-anchor="middle" opacity="0.85">[Software System: ESP32-S3 firmware +</text>
+<text x="595.0" y="366.6" font-size="13" fill="#ffffff" font-weight="400" text-anchor="middle" opacity="0.85">Python console]</text>
+<text x="595.0" y="391.5" font-size="14" fill="#ffffff" font-weight="400" text-anchor="middle" opacity="0.95">Turns plain-text command lines into</text>
+<text x="595.0" y="410.4" font-size="14" fill="#ffffff" font-weight="400" text-anchor="middle" opacity="0.95">real USB keyboard and mouse input.</text>
+<rect x="900" y="260" width="270" height="210" rx="12" fill="#8a8a8a" stroke="#8a8a8a" stroke-width="1.5" filter="url(#sh)"/>
+<text x="1035.0" y="322.05" font-size="17" fill="#ffffff" font-weight="700" text-anchor="middle" opacity="1.0">Host computer</text>
+<text x="1035.0" y="339.6" font-size="13" fill="#ffffff" font-weight="400" text-anchor="middle" opacity="0.85">[Software System: Windows, macOS or</text>
+<text x="1035.0" y="357.15000000000003" font-size="13" fill="#ffffff" font-weight="400" text-anchor="middle" opacity="0.85">Linux; USB host]</text>
+<text x="1035.0" y="382.05" font-size="14" fill="#ffffff" font-weight="400" text-anchor="middle" opacity="0.95">Sees a USB keyboard, a mouse and</text>
+<text x="1035.0" y="400.95" font-size="14" fill="#ffffff" font-weight="400" text-anchor="middle" opacity="0.95">a COM port; the focused</text>
+<text x="1035.0" y="419.84999999999997" font-size="14" fill="#ffffff" font-weight="400" text-anchor="middle" opacity="0.95">application gets the input.</text>
+<rect x="450" y="540" width="290" height="120" rx="12" fill="#ffffff" stroke="#5f6b7a" stroke-width="1.5" stroke-dasharray="7 5" filter="url(#sh)"/>
+<text x="595.0" y="575.275" font-size="17" fill="#475569" font-weight="700" text-anchor="middle" opacity="1.0">PlatformIO + esptool</text>
+<text x="595.0" y="592.8249999999999" font-size="13" fill="#475569" font-weight="400" text-anchor="middle" opacity="0.85">[Software System: build tools]</text>
+<text x="595.0" y="617.7249999999999" font-size="14" fill="#475569" font-weight="400" text-anchor="middle" opacity="0.95">Builds firmware.bin and writes it</text>
+<text x="595.0" y="636.6249999999999" font-size="14" fill="#475569" font-weight="400" text-anchor="middle" opacity="0.95">to the board.</text>
+<path d="M285 250L450 320" fill="none" stroke="#5f6b7a" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="400" y="236" font-size="13.5" fill="#334155" font-weight="600" text-anchor="middle" opacity="1.0">Types commands, reads OK /</text>
+<text x="400" y="253" font-size="13.5" fill="#334155" font-weight="600" text-anchor="middle" opacity="1.0">ERR replies</text>
+<path d="M285 520L450 420" fill="none" stroke="#5f6b7a" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="360" y="562" font-size="13.5" fill="#334155" font-weight="600" text-anchor="middle" opacity="1.0">Writes command lines</text>
+<text x="360" y="579" font-size="12.5" fill="#64748b" font-weight="400" text-anchor="middle" opacity="1.0">[USB CDC serial]</text>
+<path d="M740 365L900 365" fill="none" stroke="#5f6b7a" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="820" y="306" font-size="13.5" fill="#334155" font-weight="600" text-anchor="middle" opacity="1.0">Key presses, cursor</text>
+<text x="820" y="323" font-size="13.5" fill="#334155" font-weight="600" text-anchor="middle" opacity="1.0">moves, clicks,</text>
+<text x="820" y="340" font-size="13.5" fill="#334155" font-weight="600" text-anchor="middle" opacity="1.0">scroll</text>
+<text x="820" y="357" font-size="12.5" fill="#64748b" font-weight="400" text-anchor="middle" opacity="1.0">[USB HID, no drivers]</text>
+<path d="M285 170L1035 170L1035 260" fill="none" stroke="#5f6b7a" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="660" y="158" font-size="13.5" fill="#334155" font-weight="600" text-anchor="middle" opacity="1.0">Watches the result on screen</text>
+<path d="M595 540L595 460" fill="none" stroke="#5f6b7a" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+<text x="610" y="496" font-size="13.5" fill="#334155" font-weight="600" text-anchor="start" opacity="1.0">Flashes the firmware</text>
+<text x="610" y="513" font-size="12.5" fill="#64748b" font-weight="400" text-anchor="start" opacity="1.0">[USB, download mode]</text>
+<text x="1170" y="520" font-size="13.5" fill="#475569" font-weight="400" text-anchor="end" opacity="1.0">One USB cable: the console or script</text>
+<text x="1170" y="538" font-size="13.5" fill="#475569" font-weight="400" text-anchor="end" opacity="1.0">usually runs on the same host computer</text>
+<text x="1170" y="556" font-size="13.5" fill="#475569" font-weight="400" text-anchor="end" opacity="1.0">that receives the keyboard and mouse input.</text>
+<circle cx="789" cy="671" r="8" fill="#08427b"/>
+<text x="806" y="676" font-size="13" fill="#475569" font-weight="400" text-anchor="start" opacity="1.0">Person</text>
+<rect x="855.4" y="663" width="18" height="16" rx="4" fill="#1168bd"/>
+<text x="881.4" y="676" font-size="13" fill="#475569" font-weight="400" text-anchor="start" opacity="1.0">System in scope</text>
+<rect x="992.9" y="663" width="18" height="16" rx="4" fill="#8a8a8a"/>
+<text x="1018.9" y="676" font-size="13" fill="#475569" font-weight="400" text-anchor="start" opacity="1.0">Other system</text>
+<rect x="1109.7" y="663" width="18" height="16" rx="4" fill="none" stroke="#5f6b7a" stroke-dasharray="4 3"/>
+<text x="1135.7" y="676" font-size="13" fill="#475569" font-weight="400" text-anchor="start" opacity="1.0">Build time</text>
+</svg>

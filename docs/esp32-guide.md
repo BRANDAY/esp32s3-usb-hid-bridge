@@ -123,7 +123,7 @@ so one cable presents three devices at once.
 
 You type a command such as `type hello`, `key enter`, or `moveto 16384 16384`
 into the COM port, and the firmware performs it as real input. See the
-[README](../README.md) for the full command reference, or send `help` to the
+[command reference](commands.md) for the full list, or send `help` to the
 board. `scripts/serial_chat.py` is the host-side console for this.
 
 ### Level 2 — Wi-Fi
