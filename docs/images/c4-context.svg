@@ -2,8 +2,6 @@
 <defs>
   <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
     <path d="M0 0L10 5L0 10Z" fill="#5f6b7a"/></marker>
-  <marker id="arrT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-    <path d="M0 0L10 5L0 10Z" fill="#5eead4"/></marker>
   <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
     <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0b1220" flood-opacity="0.18"/></filter>
 </defs>

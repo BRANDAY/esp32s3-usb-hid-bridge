@@ -1,10 +1,11 @@
-"""Draw the README pictures: the header placeholder and the C4 diagrams (levels 1-2).
+"""Draw the README pictures: the C4 diagrams (levels 1-2).
 
     python docs/images/make_diagrams.py
 
 Writes the SVG sources next to this file and, if Microsoft Edge is installed, a PNG of each
 (rendered at twice the size). Edit the texts and coordinates below and run it again.
 Facts on the pictures come from src/main.cpp, scripts/serial_chat.py and platformio.ini.
+The header picture, header.png, is not drawn here: it was generated with Meshy (text to image).
 """
 from __future__ import annotations
 
@@ -17,7 +18,6 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 FONT = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
-MONO = "Consolas, 'Cascadia Mono', 'Courier New', monospace"
 
 # C4 colours (the usual ones from the C4 model's examples)
 PERSON = "#08427b"
@@ -54,8 +54,6 @@ class Svg:
         self.defs = f"""<defs>
   <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
     <path d="M0 0L10 5L0 10Z" fill="{LINE}"/></marker>
-  <marker id="arrT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-    <path d="M0 0L10 5L0 10Z" fill="#5eead4"/></marker>
   <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
     <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0b1220" flood-opacity="0.18"/></filter>
 </defs>"""
@@ -67,10 +65,9 @@ class Svg:
     def add(self, s: str) -> None:
         self.parts.append(s)
 
-    def text(self, x, y, s, size=15, fill="#1f2937", weight=400, anchor="start", opacity=1.0, mono=False):
-        family = f' font-family="{MONO}"' if mono else ""
+    def text(self, x, y, s, size=15, fill="#1f2937", weight=400, anchor="start", opacity=1.0):
         self.add(f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}" font-weight="{weight}" '
-                 f'text-anchor="{anchor}" opacity="{opacity}"{family}>{esc(s)}</text>')
+                 f'text-anchor="{anchor}" opacity="{opacity}">{esc(s)}</text>')
 
     def block(self, cx, cy, name, kind, desc, w, fg="#ffffff", name_size=17, desc_size=14):
         """Name, [kind], description, centred on (cx, cy)."""
@@ -150,62 +147,6 @@ class Svg:
         return p
 
 
-# ---------------------------------------------------------------- header (placeholder until a picture is made)
-
-def header() -> Path:
-    s = Svg(1280, 420, bg="#0e1628", border=False)
-    s.text(56, 64, "ESP32-S3 · USB HID BRIDGE", 15, "#5eead4", 600)
-    s.text(56, 108, "Text in, keystrokes out", 38, "#f8fafc", 700)
-    s.text(56, 142, "Send a plain-text line to a virtual COM port; the board performs it as a real USB keyboard and mouse.",
-           17, "#cbd5e1")
-
-    # 1: console with commands
-    s.add('<rect x="56" y="186" width="380" height="190" rx="14" fill="#0b1220" stroke="#334155" stroke-width="2"/>')
-    for i, c in enumerate(("#f87171", "#fbbf24", "#34d399")):
-        s.add(f'<circle cx="{78 + i * 18}" cy="206" r="5" fill="{c}"/>')
-    s.text(146, 211, "serial_chat.py · COM port", 12, "#94a3b8")
-    lines = [("> type Hello from ESP32-S3", "#e2e8f0"), ("OK: typed 19 chars", "#34d399"),
-             ("> combo ctrl+c", "#e2e8f0"), ("> moveto 16384 16384", "#e2e8f0"), ("> click", "#e2e8f0")]
-    for i, (t, col) in enumerate(lines):
-        s.text(76, 246 + i * 26, t, 16, col, 400, mono=True)
-
-    # arrow: text lines over USB CDC
-    s.arrow([(452, 282), (556, 282)], marker="arrT", color="#5eead4")
-    s.text(504, 268, "text lines", 12, "#5eead4", 600, "middle")
-    s.text(504, 304, "USB CDC", 12, "#94a3b8", 400, "middle")
-
-    # 2: the board (LOLIN S3 Mini, top view)
-    bx, by = 572, 206
-    s.add(f'<rect x="{bx}" y="{by}" width="150" height="150" rx="10" fill="#1d4ed8" stroke="#93c5fd" stroke-width="2"/>')
-    s.add(f'<rect x="{bx + 52}" y="{by - 14}" width="46" height="22" rx="6" fill="#cbd5e1" stroke="#64748b"/>')
-    s.add(f'<rect x="{bx + 40}" y="{by + 42}" width="70" height="70" rx="6" fill="#0f172a" stroke="#475569"/>')
-    s.text(bx + 75, by + 82, "ESP32-S3", 12, "#e2e8f0", 600, "middle")
-    s.add(f'<circle cx="{bx + 125}" cy="{by + 125}" r="7" fill="#34d399"/>')
-    for k in range(8):
-        s.add(f'<circle cx="{bx + 12}" cy="{by + 22 + k * 15}" r="3" fill="#fbbf24"/>')
-        s.add(f'<circle cx="{bx + 138}" cy="{by + 22 + k * 15}" r="3" fill="#fbbf24"/>')
-    s.text(bx + 75, by + 176, "LOLIN S3 Mini", 13, "#cbd5e1", 600, "middle")
-
-    # arrow: USB HID
-    s.arrow([(738, 282), (842, 282)], marker="arrT", color="#5eead4")
-    s.text(790, 268, "USB HID", 12, "#5eead4", 600, "middle")
-    s.text(790, 304, "no drivers", 12, "#94a3b8", 400, "middle")
-
-    # 3: keyboard and mouse
-    kx, ky = 862, 236
-    s.add(f'<rect x="{kx}" y="{ky}" width="260" height="96" rx="10" fill="#131d33" stroke="#64748b" stroke-width="2"/>')
-    for row in range(3):
-        for col in range(10):
-            s.add(f'<rect x="{kx + 12 + col * 24}" y="{ky + 12 + row * 24}" width="20" height="18" rx="3" fill="#334155"/>')
-    s.add(f'<rect x="{kx + 60}" y="{ky + 82}" width="140" height="8" rx="3" fill="#334155"/>')
-    mx, my = 1160, 226
-    s.add(f'<rect x="{mx}" y="{my}" width="64" height="104" rx="32" fill="#131d33" stroke="#64748b" stroke-width="2"/>')
-    s.add(f'<path d="M{mx + 32} {my}V{my + 40}M{mx} {my + 40}H{mx + 64}" stroke="#64748b" stroke-width="2"/>')
-    s.add(f'<rect x="{mx + 28}" y="{my + 12}" width="8" height="16" rx="4" fill="#5eead4"/>')
-    s.text(1040, 376, "the host sees a keyboard and a mouse", 13, "#cbd5e1", 600, "middle")
-    return s.save("header")
-
-
 # ---------------------------------------------------------------- C4 level 1: system context
 
 def context() -> Path:
@@ -276,7 +217,7 @@ def render(svg: Path) -> None:
     w, h = int(float(vb[2])), int(float(vb[3]))
     png = svg.with_suffix(".png")
     before = png.stat().st_mtime if png.exists() else 0
-    with tempfile.TemporaryDirectory() as profile:  # own profile: never attach to an Edge that is already open
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:  # own profile: never attach to an Edge that is already open
         try:
             subprocess.run([edge, "--headless", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=2",
                             f"--user-data-dir={profile}", f"--window-size={w},{h}", f"--screenshot={png}",
@@ -292,5 +233,5 @@ def render(svg: Path) -> None:
 
 
 if __name__ == "__main__":
-    for make in (header, context, containers):
+    for make in (context, containers):
         render(make())

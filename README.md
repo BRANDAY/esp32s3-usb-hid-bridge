@@ -1,6 +1,6 @@
 # esp32s3-usb-hid-bridge
 
-![Text in, keystrokes out: a console sends lines such as "type Hello" and "moveto 16384 16384" over a virtual COM port to a LOLIN S3 Mini board, which the host computer sees as a real USB keyboard and mouse](docs/images/header.png)
+![A laptop terminal sends text commands over a USB cable to a small ESP32-S3 board, which drives a keyboard and a mouse: text in, real keystrokes and mouse moves out](docs/images/header.png)
 
 Firmware that turns a **LOLIN S3 Mini (ESP32-S3)** into a USB **keyboard + mouse** driven by plain-text commands.
 Plug the board in with one cable and the computer sees a composite USB device: a keyboard, a mouse and a virtual COM
